@@ -37,7 +37,7 @@ function IntroSequence({ reduced }: { reduced: boolean }) {
     <motion.div className="intro-screen" initial={{ y: 0 }} animate={{ y: '-100%' }} transition={{ delay: 1.75, duration: .48, ease: [0.76, 0, 0.24, 1] }} onAnimationComplete={() => { setVisible(false); setDone(true); sessionStorage.setItem('rh-intro-seen', '1'); }}>
       <motion.div className="intro-red" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 1.28, duration: .45, ease: [0.76, 0, 0.24, 1] }} />
       <div className="intro-wordmark wordmark" aria-label="RED HOOD">
-        {'RED HOOD'.split('').map((letter, i) => <motion.span key={i} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: .12 + i * .075, duration: .48, ease: [0.22, 1, .36, 1] }}>{letter === ' ' ? '\u00a0' : letter}</motion.span>)}
+        <motion.img src="/redhood-logo.svg" alt="" initial={{ opacity: 0, y: 24, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: .18, duration: .72, ease: [0.22, 1, .36, 1] }} />
       </div>
       <button className="intro-skip" onClick={() => { sessionStorage.setItem('rh-intro-seen', '1'); setVisible(false); setDone(true); }}>رد کردن مقدمه</button>
     </motion.div>
@@ -52,8 +52,7 @@ function RotatingHeadline({ reduced }: { reduced: boolean }) {
     return () => window.clearInterval(timer);
   }, [reduced]);
   return <h1 className="hero-title">
-    <span className="hero-line"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ delay: .68, duration: .72, ease: [0.76, 0, 0.24, 1] }}>ما خلق می‌کنیم</motion.span></span>
-    <span className="hero-word-window"><AnimatePresence mode="wait" initial={false}><motion.span key={words[index]} className="hero-word" initial={{ y: '105%' }} animate={{ y: 0 }} exit={{ y: '-105%' }} transition={{ duration: .52, ease: [0.76, 0, 0.24, 1] }}>{words[index]}</motion.span></AnimatePresence></span>
+    <span className="hero-line"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ delay: .42, duration: .72, ease: [0.76, 0, 0.24, 1] }}>ما خلق می‌کنیم</motion.span></span>
   </h1>;
 }
 
@@ -89,7 +88,6 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
   const published = useMemo(() => releases.filter(item => item.status === 'released').sort((a,b) => new Date(b.release_date || 0).getTime() - new Date(a.release_date || 0).getTime()), [releases]);
   const projects = published.slice(0, 4);
   const upcoming = releases.filter(item => item.status === 'upcoming').slice(0, 2);
-  const heroImage = published[0]?.cover_url || settings.profile_image || null;
   const bio = settings.bio || 'هنرمند مستقل؛ با ریشه‌هایی از جنوب تهران.';
   const socialLinks = [
     ['Spotify', settings.spotify_url], ['SoundCloud', settings.soundcloud_url],
@@ -102,8 +100,8 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
       <main ref={rootRef}>
         <section className="hero-section" id="top">
           <div className="hero-meta"><span>هنرمند مستقل / ۰۲۱</span><span>تهران · جهان</span></div>
-          <motion.div className="hero-art" style={{ y: heroY }}>
-            {heroImage ? <motion.img src={heroImage} alt={published[0]?.title || 'RED HOOD visual'} initial={reduced ? false : { clipPath: 'inset(100% 0 0 0)', scale: 1.15 }} animate={{ clipPath: 'inset(0% 0 0 0)', scale: 1 }} transition={{ delay: .35, duration: 1.15, ease: [0.76, 0, 0.24, 1] }} /> : <div className="hero-art-placeholder"><span>RED HOOD</span></div>}
+          <motion.div className="hero-logo-wrap" style={{ y: heroY }}>
+            <motion.img className="hero-logo" src="/redhood-logo.svg" alt="لوگوی RED HOOD" initial={reduced ? false : { opacity: 0, y: 30, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: .28, duration: .9, ease: [0.22, 1, .36, 1] }} />
           </motion.div>
           <div className="hero-content">
             <div className="eyebrow">جهانی خلاق از رد هود</div>
