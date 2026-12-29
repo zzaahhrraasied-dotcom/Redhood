@@ -36,7 +36,7 @@ function IntroSequence({ reduced }: { reduced: boolean }) {
   return (
     <motion.div className="intro-screen" initial={{ y: 0 }} animate={{ y: '-100%' }} transition={{ delay: 1.75, duration: .48, ease: [0.76, 0, 0.24, 1] }} onAnimationComplete={() => { setVisible(false); setDone(true); sessionStorage.setItem('rh-intro-seen', '1'); }}>
       <motion.div className="intro-red" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 1.28, duration: .45, ease: [0.76, 0, 0.24, 1] }} />
-      <div className="intro-wordmark" aria-label="RED HOOD">
+      <div className="intro-wordmark wordmark" aria-label="RED HOOD">
         {'RED HOOD'.split('').map((letter, i) => <motion.span key={i} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: .12 + i * .075, duration: .48, ease: [0.22, 1, .36, 1] }}>{letter === ' ' ? '\u00a0' : letter}</motion.span>)}
       </div>
       <button className="intro-skip" onClick={() => { sessionStorage.setItem('rh-intro-seen', '1'); setVisible(false); setDone(true); }}>رد کردن مقدمه</button>
@@ -103,12 +103,12 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
         <section className="hero-section" id="top">
           <div className="hero-meta"><span>هنرمند مستقل / ۰۲۱</span><span>تهران · جهان</span></div>
           <motion.div className="hero-art" style={{ y: heroY }}>
-            {heroImage ? <motion.img src={heroImage} alt={published[0]?.title || 'RED HOOD visual'} initial={reduced ? false : { clipPath: 'inset(100% 0 0 0)', scale: 1.15 }} animate={{ clipPath: 'inset(0% 0 0 0)', scale: 1 }} transition={{ delay: .35, duration: 1.15, ease: [0.76, 0, 0.24, 1] }} /> : <div className="hero-art-placeholder"><span>RH</span></div>}
+            {heroImage ? <motion.img src={heroImage} alt={published[0]?.title || 'RED HOOD visual'} initial={reduced ? false : { clipPath: 'inset(100% 0 0 0)', scale: 1.15 }} animate={{ clipPath: 'inset(0% 0 0 0)', scale: 1 }} transition={{ delay: .35, duration: 1.15, ease: [0.76, 0, 0.24, 1] }} /> : <div className="hero-art-placeholder"><span>RED HOOD</span></div>}
           </motion.div>
           <div className="hero-content">
             <div className="eyebrow">جهانی خلاق از رد هود</div>
             <RotatingHeadline reduced={reduced} />
-            <div className="hero-bottomline"><p className="hero-manifesto">No rules</p><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
+            <div className="hero-manifesto" aria-label="No rules"><span>no</span><span>rules</span></div><div className="hero-bottomline"><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
           </div>
           <div className="hero-index">RH—001 / 2026</div>
         </section>
