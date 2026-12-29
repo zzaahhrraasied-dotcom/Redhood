@@ -15,6 +15,27 @@ export default function RouteMotion({children}:{children:ReactNode}){
     return ()=>window.clearTimeout(timeout);
   },[reduce]);
 
+  useEffect(()=>{
+    const targets=Array.from(document.querySelectorAll<HTMLElement>('main > section:not(.editorial-hero), main > .section, .site-footer'));
+    if(reduce){
+      targets.forEach(target=>target.classList.add('is-visible'));
+      return;
+    }
+    const observer=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(target=>{
+      target.classList.add('scroll-reveal');
+      observer.observe(target);
+    });
+    return ()=>observer.disconnect();
+  },[pathname,reduce]);
+
   return <>
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
