@@ -25,15 +25,15 @@ export default function Header({ pages = [] }: { pages?: PageLink[] }) {
   return (
     <header className={`site-header ${hidden ? 'site-header--hidden' : ''}`}>
       <div className="site-header__inner">
-        <Link href="/" className="wordmark wordmark--small" aria-label="RED HOOD home">RED HOOD<span>®</span></Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/#about">About</Link>
-          <Link href="/#work">Selected work</Link>
-          <Link href="/#services">Focus</Link>
-          <Link href="/music">Discography</Link>
+        <Link href="/" className="wordmark wordmark--small" aria-label="صفحه اصلی رد هود">RED HOOD<span>®</span></Link>
+        <nav className="desktop-nav" aria-label="ناوبری اصلی">
+          <Link href="/#about">درباره</Link>
+          <Link href="/#work">آثار منتخب</Link>
+          <Link href="/#services">حوزه فعالیت</Link>
+          <Link href="/music">موسیقی</Link>
           {pages.slice(0, 2).map(page => <Link key={page.id} href={`/${page.slug}`}>{page.title}</Link>)}
         </nav>
-        <Link href="/#contact" className="header-contact">Contact <span>↗</span></Link>
+        <Link href="/#contact" className="header-contact">ارتباط <span>↗</span></Link>
         <MobileNav pages={pages} />
       </div>
     </header>
