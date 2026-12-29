@@ -41,7 +41,7 @@ export default async function Home(){
           {settings.profile_image ? (
             <MaskReveal className="hero-art">
               <img src={settings.profile_image} alt="RED HOOD artist portrait"/>
-            </div>
+            </MaskReveal>
           ) : null}
           <div className="relative z-10 reveal-up">
             <p className="eyebrow mb-7">A voice from the south side</p>
