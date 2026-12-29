@@ -64,3 +64,7 @@ button,input,textarea,select{font:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 :focus-visible{outline:2px solid var(--ruby);outline-offset:3px}
+
+/* Editorial motion system */
+.motion-line{display:inline-block;overflow:hidden;vertical-align:bottom}.motion-line-inner{display:inline-block}.motion-mask{overflow:hidden;will-change:clip-path}.motion-mask img{display:block}.motion-parallax{will-change:transform}
+@media(prefers-reduced-motion:reduce){.motion-mask{clip-path:none!important;will-change:auto}}
