@@ -28,16 +28,16 @@ img{display:block;max-width:100%}
 .hero-meta,.hero-index,.section-kicker,.eyebrow,.about-foot,.project-number,.project-open,.focus-number,.focus-tags,.footer-top>span,.footer-bottom,.back-top,.upcoming-strip>span{font-size:9px;letter-spacing:.16em;text-transform:uppercase}
 .hero-art{position:absolute;right:var(--gutter);top:18%;width:min(36vw,490px);height:62%;z-index:0;overflow:hidden;background:var(--paper)}
 .hero-art img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);mix-blend:multiply}
-.hero-art-placeholder{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;font:italic clamp(72px,14vw,180px)/.9 Georgia,serif;color:var(--red)}
-.hero-art-placeholder span{display:block;max-width:100%;white-space:nowrap;letter-spacing:-.1em;text-align:center}
-.hero-manifesto{font:italic clamp(24px,3.2vw,42px)/1 Georgia,serif;letter-spacing:-.045em;margin:0;color:var(--red)}
+.hero-art-placeholder{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;color:var(--red)}
+.hero-art-placeholder span{display:block;max-width:100%;white-space:nowrap;text-align:center;font:700 clamp(38px,7vw,94px)/.9 Georgia,"Times New Roman",serif;letter-spacing:-.1em;direction:ltr;unicode-bidi:isolate}
+.hero-manifesto{position:absolute;z-index:1;left:clamp(18px,8vw,130px);top:44%;display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-12deg);transform-origin:center;font:italic 700 clamp(88px,18vw,270px)/.68 Georgia,"Times New Roman",serif;letter-spacing:-.105em;color:var(--red);pointer-events:none;user-select:none;white-space:nowrap}.hero-manifesto span:last-child{margin-left:.22em}
 .hero-content{position:relative;z-index:2;margin-top:auto;padding-top:14vh}
 .eyebrow{margin-bottom:20px}
 .hero-title{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.085em;font-size:clamp(68px,12.5vw,190px);line-height:.83;margin:0;max-width:1050px}
 .hero-title>span{display:block}
 .hero-word-window{height:1.04em;min-width:7ch;overflow:hidden;color:var(--red);position:relative}.hero-line{overflow:hidden}.hero-line>span{display:block}
 .hero-word{display:block;white-space:nowrap}
-.hero-bottomline{display:flex;justify-content:space-between;align-items:flex-end;margin-top:clamp(44px,8vh,100px);max-width:880px}
+.hero-bottomline{display:flex;justify-content:flex-start;align-items:flex-end;margin-top:clamp(44px,8vh,100px);max-width:880px}
 .hero-bottomline p{font-size:clamp(13px,1.3vw,17px);line-height:1.5;margin:0}
 .scroll-cue{display:flex;gap:22px;align-items:center;font-size:9px;text-transform:uppercase;letter-spacing:.15em}
 .scroll-cue b{font-size:24px;color:var(--red);font-weight:400}
@@ -99,7 +99,7 @@ img{display:block;max-width:100%}
 .footer-links,.footer-socials{display:flex;gap:18px;flex-wrap:wrap}
 .back-top{display:block;text-align:right;border-top:1px solid var(--line);padding-top:17px}
 .intro-screen{position:fixed;inset:0;z-index:100;background:var(--black);color:var(--paper);display:grid;place-items:center;overflow:hidden}
-.intro-wordmark{display:flex;overflow:hidden;font:clamp(52px,12vw,160px) Georgia,serif;letter-spacing:-.09em;position:relative;z-index:2}
+.intro-wordmark{display:flex;overflow:hidden;font-size:clamp(52px,12vw,160px);line-height:.9;letter-spacing:-.1em;position:relative;z-index:2;color:var(--red);font-weight:700}
 .intro-wordmark span{display:inline-block}
 .intro-red{position:absolute;inset:0;background:var(--red);z-index:1}
 .intro-skip{position:absolute;right:var(--gutter);bottom:32px;z-index:3;color:var(--paper);border:1px solid rgba(245,241,232,.4);background:transparent;padding:10px 14px;font-size:9px;text-transform:uppercase;letter-spacing:.15em}
@@ -147,6 +147,7 @@ body{direction:rtl;text-align:right;font-family:Tahoma,"Vazirmatn",Arial,sans-se
 .hero-word{white-space:nowrap;letter-spacing:-.06em}
 .hero-line>span{white-space:nowrap}
 .hero-bottomline{direction:rtl}
+.hero-manifesto{direction:ltr}
 .hero-bottomline p{line-height:1.9}
 .scroll-cue{letter-spacing:0;gap:12px}
 .hero-index{right:auto;left:var(--gutter);writing-mode:vertical-rl}
@@ -273,3 +274,5 @@ body, main, header, footer, section, article, nav, .site-header__inner,
   .section .display, main .display { max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
   main h1 { font-size: clamp(32px, 9vw, 54px); }
 }
+
+@media(max-width:600px){.hero-manifesto{left:18px;top:43%;font-size:clamp(76px,20vw,132px);opacity:.96}.hero-art-placeholder span{font-size:clamp(32px,8vw,54px)}.intro-wordmark{font-size:clamp(42px,11vw,82px)}}
