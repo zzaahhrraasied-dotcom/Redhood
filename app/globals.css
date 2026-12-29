@@ -88,3 +88,9 @@ button,input,textarea,select{font:inherit}
  .motion-line-inner,.motion-parallax{will-change:auto}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.01ms}
 }
+
+.scroll-reveal{opacity:0;transform:translate3d(0,30px,0);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1);will-change:opacity,transform}
+.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.scroll-reveal.is-visible .section-heading .display,.scroll-reveal.is-visible>.display{animation:editorial-heading-in .9s cubic-bezier(.76,0,.24,1) both}
+@keyframes editorial-heading-in{from{clip-path:inset(0 0 100% 0);transform:translateY(16px)}to{clip-path:inset(0 0 0 0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.scroll-reveal.is-visible .section-heading .display,.scroll-reveal.is-visible>.display{animation:none}}
