@@ -108,7 +108,7 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
           <div className="hero-content">
             <div className="eyebrow">جهانی خلاق از رد هود</div>
             <RotatingHeadline reduced={reduced} />
-            <div className="hero-bottomline"><p>صدایی مستقل.<br/>نگاهی بی‌واسطه.</p><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
+            <div className="hero-bottomline"><p className="hero-manifesto">No rules</p><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
           </div>
           <div className="hero-index">RH—001 / 2026</div>
         </section>
