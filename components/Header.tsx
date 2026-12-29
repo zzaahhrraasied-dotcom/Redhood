@@ -1,23 +1,17 @@
 import Link from 'next/link';
-import { getPages, getSettings } from '@/lib/data';
+import {getPages} from '@/lib/data';
 import MobileNav from './MobileNav';
 
-export default async function Header() {
-  const [s, p] = await Promise.all([getSettings(), getPages()]);
-  return (
-    <header className="fixed z-50 top-0 left-0 right-0 border-b border-white/10 bg-black/75 backdrop-blur-xl">
-      <div className="max-w-[1500px] mx-auto px-6 h-[76px] flex items-center justify-between">
-        <Link href="/" aria-label="RED HOOD home" className="flex items-center">
-          <img src={s.logo_url || '/red-hood-logo.svg'} alt="RED HOOD" className="h-12 w-[148px] object-contain" />
-        </Link>
-        <nav className="hidden md:flex gap-8 text-[10px] tracking-[.2em] uppercase text-zinc-400">
-          <Link href="/#music" className="hover:text-white">Music</Link>
-          <Link href="/music" className="hover:text-white">Discography</Link>
-          {p.map((x: any) => <Link key={x.id} href={'/' + x.slug} className="hover:text-white">{x.title}</Link>)}
-        </nav>
-        <Link href="/music" className="hidden md:inline-flex text-[10px] tracking-[.18em] uppercase border border-zinc-700 px-4 py-3 hover:bg-white hover:text-black transition">Explore releases</Link>
-        <MobileNav pages={p.map((x: any) => ({id:String(x.id),title:String(x.title),slug:String(x.slug)}))} />
-      </div>
-    </header>
-  );
+export default async function Header(){
+  const pages=await getPages();
+  return <header className="site-header"><div className="site-header-inner">
+    <Link href="/" aria-label="RED HOOD home" className="wordmark text-[30px] sm:text-[35px]">RED HOOD</Link>
+    <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
+      <Link className="nav-link" href="/#music">Music</Link>
+      <Link className="nav-link" href="/music">Discography</Link>
+      {pages.map((page:any)=><Link key={page.id} className="nav-link" href={'/'+page.slug}>{page.title}</Link>)}
+    </nav>
+    <Link href="/music" className="hidden md:inline-flex btn btn-outline">Explore releases</Link>
+    <MobileNav pages={pages.map((p:any)=>({id:String(p.id),title:String(p.title),slug:String(p.slug)}))}/>
+  </div></header>;
 }

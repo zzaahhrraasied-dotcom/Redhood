@@ -2,22 +2,8 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import ReleaseCard from '@/components/ReleaseCard';
 import {getReleases} from '@/lib/data';
-
 export const revalidate=0;
-
 export default async function DiscographyPage(){
-  const releases=await getReleases('released');
-  return <><Header/><main className="min-h-screen pt-32 pb-24">
-    <section className="section pt-8">
-      <div className="max-w-[1500px] mx-auto text-center">
-        <div className="eyebrow mb-5">RED HOOD / THE CATALOG</div>
-        <div className="flex flex-col items-center justify-center gap-5 mb-12 text-center">
-          <h1 className="display text-6xl sm:text-8xl uppercase">DISCOGRAPHY</h1>
-          <span className="text-xs tracking-widest text-zinc-600">{releases.length.toString().padStart(2,'0')} RELEASES</span>
-        </div>
-        {releases.length>0?<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{releases.map((item:any)=><ReleaseCard key={item.id} item={item}/>)}</div>:<div className="border border-zinc-800 bg-[#101010] p-8 text-sm text-zinc-500 text-center">No releases published yet.</div>}
-        <Link href="/" className="btn btn-dark mt-12 inline-flex justify-center">Back to home</Link>
-      </div>
-    </section>
-  </main></>;
+ const releases=await getReleases('released');
+ return <><Header/><main className="min-h-screen"><section className="page-intro"><p className="eyebrow">RED HOOD / The catalog</p><h1 className="display">DISCOGRAPHY<span className="ruby">.</span></h1><div className="flex items-center justify-between gap-5"><p className="text-sm text-[#77736e]">Every release. Every chapter.</p><span className="eyebrow">{String(releases.length).padStart(2,'0')} releases</span></div></section><section className="px-[max(6vw,22px)] pb-24">{releases.length?<div className="release-grid">{releases.map((item:any)=><ReleaseCard key={item.id} item={item}/>)}</div>:<div className="bg-white border border-black/10 p-8 text-sm text-[#77736e]">No releases published yet.</div>}<Link href="/" className="btn btn-outline mt-12">Back to home</Link></section></main><footer className="site-footer"><span className="wordmark text-3xl">RED HOOD</span><span className="eyebrow">Independent by design</span></footer></>;
 }
