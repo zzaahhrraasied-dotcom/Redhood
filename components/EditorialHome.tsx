@@ -39,7 +39,7 @@ function IntroSequence({ reduced }: { reduced: boolean }) {
       <div className="intro-wordmark" aria-label="RED HOOD">
         {'RED HOOD'.split('').map((letter, i) => <motion.span key={i} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: .12 + i * .075, duration: .48, ease: [0.22, 1, .36, 1] }}>{letter === ' ' ? '\u00a0' : letter}</motion.span>)}
       </div>
-      <button className="intro-skip" onClick={() => { sessionStorage.setItem('rh-intro-seen', '1'); setVisible(false); setDone(true); }}>رد کردن مقدمه ↗</button>
+      <button className="intro-skip" onClick={() => { sessionStorage.setItem('rh-intro-seen', '1'); setVisible(false); setDone(true); }}>رد کردن مقدمه</button>
     </motion.div>
   );
 }
@@ -108,7 +108,7 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
           <div className="hero-content">
             <div className="eyebrow">جهانی خلاق از رد هود</div>
             <RotatingHeadline reduced={reduced} />
-            <div className="hero-bottomline"><p>صدایی مستقل.<br/>نگاهی بی‌واسطه.</p><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span><b>↓</b></a></div>
+            <div className="hero-bottomline"><p>صدایی مستقل.<br/>نگاهی بی‌واسطه.</p><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
           </div>
           <div className="hero-index">RH—001 / 2026</div>
         </section>
@@ -129,12 +129,12 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
           {projects.length ? <div className="project-stack">
             {projects.map((item, index) => <motion.article key={item.id} className="project-card" style={{ top: reduced ? 'auto' : 96 + index * 15, zIndex: index + 1 }} initial={reduced ? false : { y: 70, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .7, delay: reduced ? 0 : .05 }}>
               <Link href={'/music/' + encodeURIComponent(String(item.slug || item.id).trim())} className="project-link">
-                <div className="project-image">{item.cover_url ? <motion.img src={item.cover_url} alt={'طرح جلد ' + item.title} whileHover={reduced ? {} : { scale: 1.035 }} transition={{ duration: .7 }} /> : <div className="project-image-empty">RED HOOD</div>}<span className="project-number">{String(index + 1).padStart(2,'0')}//{String(projects.length).padStart(2,'0')}</span><span className="project-open">مشاهده اثر ↗</span></div>
-                <div className="project-caption"><div><span className="eyebrow">{item.release_type || 'Release'} / {String(index + 1).padStart(2,'0')}</span><h3>{item.title}</h3></div><span className="project-arrow">↗</span></div>
+                <div className="project-image">{item.cover_url ? <motion.img src={item.cover_url} alt={'طرح جلد ' + item.title} whileHover={reduced ? {} : { scale: 1.035 }} transition={{ duration: .7 }} /> : <div className="project-image-empty">RED HOOD</div>}<span className="project-number">{String(index + 1).padStart(2,'0')}//{String(projects.length).padStart(2,'0')}</span><span className="project-open">مشاهده اثر</span></div>
+                <div className="project-caption"><div><span className="eyebrow">{item.release_type || 'Release'} / {String(index + 1).padStart(2,'0')}</span><h3>{item.title}</h3></div></div>
               </Link>
             </motion.article>)}
           </div> : <div className="empty-work"><span>01—04</span><p>آثار تازه در راه‌اند.<br/>اثر بعدی به‌زودی اینجا قرار می‌گیرد.</p></div>}
-          {upcoming.length > 0 && <div className="upcoming-strip"><span>در راه انتشار</span>{upcoming.map(item => <Link key={item.id} href={'/music/' + encodeURIComponent(String(item.slug || item.id).trim())}>{item.title} ↗</Link>)}</div>}
+          {upcoming.length > 0 && <div className="upcoming-strip"><span>در راه انتشار</span>{upcoming.map(item => <Link key={item.id} href={'/music/' + encodeURIComponent(String(item.slug || item.id).trim())}>{item.title}</Link>)}</div>}
         </section>
 
         <section className="focus-section" id="services">
@@ -147,7 +147,7 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
               ['03','Culture','آدم‌ها، جریان‌ها و الهام‌هایی که نگاه ما را شکل می‌دهند.','جامعه / تأثیر'],
               ['04','Art','تجربه‌گری در تصویر، حرکت و بیان.','تصویر / حرکت / فرم'],
             ].map(([number,title,description,tags]) => <motion.div key={number} className="focus-row" initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }}>
-              <span className="focus-number">{number}</span><h3>{title}</h3><p>{description}</p><span className="focus-tags">{tags}</span><span className="focus-plus">↗</span>
+              <span className="focus-number">{number}</span><h3>{title}</h3><p>{description}</p><span className="focus-tags">{tags}</span>
             </motion.div>)}
           </div>
         </section>
@@ -156,13 +156,13 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
           <div className="section-kicker"><span>۰۴ / ارتباط</span><span>شروع یک گفت‌وگو</span></div>
           <p className="eyebrow">ایده‌ای جدی برای همکاری داری؟</p>
           <h2>بذار<br/><em>اثر بذاره.</em></h2>
-          <div className="closing-actions"><a href={settings.instagram_url || 'mailto:hello@redhood.ir'} target={settings.instagram_url ? '_blank' : undefined} rel={settings.instagram_url ? 'noreferrer' : undefined} className="button-light">ارتباط با ما ↗</a><Link href="/music" className="button-outline">شنیدن آثار ↗</Link></div>
+          <div className="closing-actions"><a href={settings.instagram_url || 'mailto:hello@redhood.ir'} target={settings.instagram_url ? '_blank' : undefined} rel={settings.instagram_url ? 'noreferrer' : undefined} className="button-light">ارتباط با ما</a><Link href="/music" className="button-outline">شنیدن آثار</Link></div>
         </section>
 
         <footer className="site-footer">
           <div className="footer-top"><Link href="/" className="wordmark wordmark--footer">RED HOOD</Link><span>استقلال، از ابتدا تا انتها.</span></div>
-          <div className="footer-bottom"><div className="footer-links"><Link href="/#about">درباره</Link><Link href="/#work">آثار</Link><Link href="/#services">حوزه فعالیت</Link><Link href="/music">آثار موسیقی</Link>{pages.map(page => <Link key={page.id} href={'/' + page.slug}>{page.title}</Link>)}</div><div className="footer-socials">{socialLinks.map(([label,url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div><span>© {new Date().getFullYear()} RED HOOD</span></div>
-          <Link href="#top" className="back-top">بازگشت به بالا ↑</Link>
+          <div className="footer-bottom"><div className="footer-links"><Link href="/#about">درباره</Link><Link href="/#work">آثار</Link><Link href="/#services">حوزه فعالیت</Link><Link href="/music">آثار موسیقی</Link>{pages.map(page => <Link key={page.id} href={'/' + page.slug}>{page.title}</Link>)}</div><div className="footer-socials">{socialLinks.map(([label,url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div><span>© {new Date().getFullYear()} RED HOOD</span></div>
+          <Link href="#top" className="back-top">بازگشت به بالا</Link>
         </footer>
       </main>
     </>
