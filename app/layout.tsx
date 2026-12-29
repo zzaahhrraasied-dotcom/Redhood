@@ -2,20 +2,17 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'RED HOOD | Official Website',
-  description: 'Official website of RED HOOD. Music, releases and updates.',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: 'RED HOOD — Independent Artist',
+  description: 'RED HOOD. Independent sound, unfiltered perspective. Music, identity, culture and art.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://redhood.ir'),
   openGraph: {
-    title: 'RED HOOD',
-    description: 'Independent artist. South Tehran DNA.',
+    title: 'RED HOOD — Independent Artist',
+    description: 'Independent sound. Unfiltered perspective.',
     type: 'website',
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  // Background Manager values are drafts only. Never apply them to the public layout.
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>
