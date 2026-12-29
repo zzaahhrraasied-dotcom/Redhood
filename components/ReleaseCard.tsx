@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import Countdown from './Countdown';
+import {MaskReveal} from './MotionPrimitives';
 type Release={id:string;slug:string;title:string;cover_url:string|null;release_date:string;release_type:string;description:string|null;status:string;spotify_url:string|null;soundcloud_url:string|null;youtube_url:string|null;countdown_enabled:boolean;coming_soon_label:string|null;timezone:string|null};
 export default function ReleaseCard({item,detailLink=true}:{item:Release;detailLink?:boolean}){
   const [now,setNow]=useState(Date.now());
@@ -9,7 +10,7 @@ export default function ReleaseCard({item,detailLink=true}:{item:Release;detailL
   const upcoming=item.status==='upcoming'&&new Date(item.release_date).getTime()>now;
   const href='/music/'+encodeURIComponent(String(item.slug||item.id).trim());
   return <article className="music-card">
-    <div className="music-card-image">
+    <MaskReveal className="music-card-image">
       {item.cover_url?(detailLink?<Link href={href} aria-label={'Open '+item.title}><img src={item.cover_url} alt={item.title+' cover'}/></Link>:<img src={item.cover_url} alt={item.title+' cover'}/>):<div className="h-full w-full flex items-center justify-center wordmark text-5xl">RH</div>}
       <span className="status-tag">{upcoming?'UPCOMING':item.release_type}</span>
     </div>
