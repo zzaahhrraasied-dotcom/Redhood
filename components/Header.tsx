@@ -1,22 +1,40 @@
+'use client';
+
 import Link from 'next/link';
-import { getPages, getSettings } from '@/lib/data';
+import { useEffect, useState } from 'react';
 import MobileNav from './MobileNav';
 
-export default async function Header() {
-  const [s, p] = await Promise.all([getSettings(), getPages()]);
+type PageLink = { id: string; title: string; slug: string };
+
+export default function Header({ pages = [] }: { pages?: PageLink[] }) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let previous = window.scrollY;
+    const onScroll = () => {
+      const current = window.scrollY;
+      if (current < 48) setHidden(false);
+      else if (current > previous + 5) setHidden(true);
+      else if (current < previous - 5) setHidden(false);
+      previous = current;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="fixed z-50 top-0 left-0 right-0 border-b border-white/10 bg-black/75 backdrop-blur-xl">
-      <div className="max-w-[1500px] mx-auto px-6 h-[76px] flex items-center justify-between">
-        <Link href="/" className="display text-2xl tracking-[.12em]">
-          {s.logo_url ? <img src={s.logo_url} alt="RED HOOD" className="h-9 w-auto" /> : 'RED HOOD'}
-        </Link>
-        <nav className="hidden md:flex gap-8 text-[10px] tracking-[.2em] uppercase text-zinc-400">
-          <Link href="/#music" className="hover:text-white">Music</Link>
-          <Link href="/music" className="hover:text-white">Discography</Link>
-          {p.map((x: any) => <Link key={x.id} href={'/' + x.slug} className="hover:text-white">{x.title}</Link>)}
+    <header className={`site-header ${hidden ? 'site-header--hidden' : ''}`}>
+      <div className="site-header__inner">
+        <Link href="/" className="wordmark wordmark--small" aria-label="RED HOOD home">RED HOOD<span>®</span></Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <Link href="/#about">About</Link>
+          <Link href="/#work">Selected work</Link>
+          <Link href="/#services">Focus</Link>
+          <Link href="/music">Discography</Link>
+          {pages.slice(0, 2).map(page => <Link key={page.id} href={`/${page.slug}`}>{page.title}</Link>)}
         </nav>
-        <Link href="/music" className="hidden md:inline-flex text-[10px] tracking-[.18em] uppercase border border-zinc-700 px-4 py-3 hover:bg-white hover:text-black transition">Explore releases</Link>
-        <MobileNav pages={p.map((x: any) => ({id:String(x.id),title:String(x.title),slug:String(x.slug)}))} />
+        <Link href="/#contact" className="header-contact">Contact <span>↗</span></Link>
+        <MobileNav pages={pages} />
       </div>
     </header>
   );
