@@ -44,18 +44,6 @@ function IntroSequence({ reduced }: { reduced: boolean }) {
   );
 }
 
-function RotatingHeadline({ reduced }: { reduced: boolean }) {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    const timer = window.setInterval(() => setIndex(value => (value + 1) % words.length), 2200);
-    return () => window.clearInterval(timer);
-  }, [reduced]);
-  return <h1 className="hero-title">
-    <span className="hero-line"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ delay: .42, duration: .72, ease: [0.76, 0, 0.24, 1] }}>ما خلق می‌کنیم</motion.span></span>
-  </h1>;
-}
-
 function RevealText({ children }: { children: string }) {
   const reduced = useReducedMotion();
   return <motion.p className="about-copy" initial={reduced ? false : { opacity: .25 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: .55 }} transition={{ duration: .8 }}>{children}</motion.p>;
@@ -104,8 +92,6 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
             <motion.img className="hero-logo" src="/redhood-logo.svg" alt="لوگوی RED HOOD" initial={reduced ? false : { opacity: 0, y: 30, scale: .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: .28, duration: .9, ease: [0.22, 1, .36, 1] }} />
           </motion.div>
           <div className="hero-content">
-            <div className="eyebrow">جهانی خلاق از رد هود</div>
-            <RotatingHeadline reduced={reduced} />
             <div className="hero-manifesto" aria-label="No rules"><span>no</span><span>rules</span></div><div className="hero-bottomline"><a href="#about" className="scroll-cue"><span>برای کشف بیشتر پایین بروید</span></a></div>
           </div>
           <div className="hero-index">RH—001 / 2026</div>
