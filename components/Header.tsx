@@ -33,7 +33,7 @@ export default function Header({ pages = [] }: { pages?: PageLink[] }) {
           <Link href="/music">موسیقی</Link>
           {pages.slice(0, 2).map(page => <Link key={page.id} href={`/${page.slug}`}>{page.title}</Link>)}
         </nav>
-        <Link href="/#contact" className="header-contact">ارتباط <span>↗</span></Link>
+        <Link href="/#contact" className="header-contact">ارتباط <span></span></Link>
         <MobileNav pages={pages} />
       </div>
     </header>
