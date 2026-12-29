@@ -10,10 +10,12 @@ export default function ReleaseCard({item,detailLink=true}:{item:Release;detailL
   const upcoming=item.status==='upcoming'&&new Date(item.release_date).getTime()>now;
   const href='/music/'+encodeURIComponent(String(item.slug||item.id).trim());
   return <article className="music-card music-card-3d">
-    <div className="music-card-stage"><div className="music-card-depth"><MaskReveal className="music-card-image">
-      {item.cover_url?(detailLink?<Link href={href} aria-label={'Open '+item.title}><img src={item.cover_url} alt={item.title+' cover'}/></Link>:<img src={item.cover_url} alt={item.title+' cover'}/>):<div className="h-full w-full flex items-center justify-center wordmark text-5xl">RH</div>}
-      <span className="status-tag">{upcoming?'UPCOMING':item.release_type}</span>
-    </MaskReveal>
+    <div className="music-card-stage"><div className="music-card-depth">
+      <MaskReveal className="music-card-image">
+        {item.cover_url?(detailLink?<Link href={href} aria-label={'Open '+item.title}><img src={item.cover_url} alt={item.title+' cover'}/></Link>:<img src={item.cover_url} alt={item.title+' cover'}/>):<div className="h-full w-full flex items-center justify-center wordmark text-5xl">RH</div>}
+        <span className="status-tag">{upcoming?'UPCOMING':item.release_type}</span>
+      </MaskReveal>
+    </div></div>
     <div className="music-card-meta">
       <div className="flex items-start justify-between gap-3">
         {detailLink?<Link href={href} className="music-card-title hover:text-[#e32636]">{item.title}</Link>:<h3 className="music-card-title">{item.title}</h3>}
