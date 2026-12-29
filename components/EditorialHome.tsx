@@ -52,7 +52,7 @@ function RotatingHeadline({ reduced }: { reduced: boolean }) {
     return () => window.clearInterval(timer);
   }, [reduced]);
   return <h1 className="hero-title">
-    <span>We create</span>
+    <span className="hero-line"><motion.span initial={reduced ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ delay: .68, duration: .72, ease: [0.76, 0, 0.24, 1] }}>We create</motion.span></span>
     <span className="hero-word-window"><AnimatePresence mode="wait" initial={false}><motion.span key={words[index]} className="hero-word" initial={{ y: '105%' }} animate={{ y: 0 }} exit={{ y: '-105%' }} transition={{ duration: .52, ease: [0.76, 0, 0.24, 1] }}>{words[index]}</motion.span></AnimatePresence></span>
   </h1>;
 }
