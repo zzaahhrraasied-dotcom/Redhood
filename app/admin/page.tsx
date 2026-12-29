@@ -19,7 +19,7 @@ const blankRelease = {
   youtube_url: '',
   status: 'upcoming',
   countdown_enabled: true,
-  coming_soon_label: 'COMING SOON',
+  coming_soon_label: 'به‌زودی منتشر می‌شود',
   sort_order: 0,
 };
 
@@ -102,11 +102,11 @@ export default function Admin() {
   const [releases, setReleases] = useState<AnyRow[]>([]);
   const [pages, setPages] = useState<AnyRow[]>([]);
   const [settings, setSettings] = useState<AnyRow>({});
-  const [backgroundImage, setBackgroundImage] = useState('');
+  const [backgroundImage, setپس‌زمینهImage] = useState('');
   const [release, setRelease] = useState<AnyRow>(blankRelease);
   const [page, setPage] = useState<AnyRow>(blankPage);
-  const [editRelease, setEditRelease] = useState<string | null>(null);
-  const [editPage, setEditPage] = useState<string | null>(null);
+  const [editRelease, setویرایشRelease] = useState<string | null>(null);
+  const [editPage, setویرایشPage] = useState<string | null>(null);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -122,7 +122,7 @@ export default function Admin() {
     if (s.ok) {
       const nextSettings = await s.json();
       setSettings(nextSettings);
-      setBackgroundImage(nextSettings.background_image_url || '');
+      setپس‌زمینهImage(nextSettings.background_image_url || '');
     }
   }
 
@@ -158,7 +158,7 @@ export default function Admin() {
 
       const res = await fetch('/api/admin/releases', {
         method: editRelease ? 'PATCH' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'محتوا-نوع اثر': 'application/json' },
         body: JSON.stringify(
           editRelease ? { id: editRelease, ...body } : body
         ),
@@ -168,9 +168,9 @@ export default function Admin() {
       if (!res.ok) throw new Error(j.error);
 
       setRelease(blankRelease);
-      setEditRelease(null);
+      setویرایشRelease(null);
       await load();
-      setMsg('Release saved.');
+      setMsg('اثر ذخیره شد.');
     } catch (e) {
       setMsg((e as Error).message);
     }
@@ -199,7 +199,7 @@ export default function Admin() {
 
       const res = await fetch('/api/admin/pages', {
         method: editPage ? 'PATCH' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'محتوا-نوع اثر': 'application/json' },
         body: JSON.stringify(
           editPage ? { id: editPage, ...body } : body
         ),
@@ -209,9 +209,9 @@ export default function Admin() {
       if (!res.ok) throw new Error(j.error);
 
       setPage(blankPage);
-      setEditPage(null);
+      setویرایشPage(null);
       await load();
-      setMsg('Page saved.');
+      setMsg('صفحه ذخیره شد.');
     } catch (e) {
       setMsg((e as Error).message);
     }
@@ -227,7 +227,7 @@ export default function Admin() {
     try {
       const res = await fetch('/api/admin/settings', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'محتوا-نوع اثر': 'application/json' },
         body: JSON.stringify(settings),
       });
 
@@ -235,7 +235,7 @@ export default function Admin() {
 
       if (!res.ok) throw new Error(j.error);
 
-      setMsg('Site settings saved.');
+      setMsg('تنظیمات سایت ذخیره شد.');
       await load();
     } catch (e) {
       setMsg((e as Error).message);
@@ -244,7 +244,7 @@ export default function Admin() {
     setBusy(false);
   }
 
-  async function saveBackground(e: React.FormEvent) {
+  async function saveپس‌زمینه(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setMsg('');
@@ -252,7 +252,7 @@ export default function Admin() {
     try {
       const res = await fetch('/api/admin/background', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'محتوا-نوع اثر': 'application/json' },
         body: JSON.stringify({ background_image_url: backgroundImage }),
       });
       const j = await res.json();
@@ -262,7 +262,7 @@ export default function Admin() {
         ...current,
         background_image_url: j.background_image_url || '',
       }));
-      setMsg('Background draft saved. The live website appearance is unchanged.');
+      setMsg('پس‌زمینه draft saved. The live website appearance is unchanged.');
     } catch (e) {
       setMsg((e as Error).message);
     }
@@ -271,11 +271,11 @@ export default function Admin() {
   }
 
   async function remove(kind: 'releases' | 'pages', id: string) {
-    if (!confirm('Delete this item? This cannot be undone.')) return;
+    if (!confirm('حذف this item? This cannot be undone.')) return;
 
     const r = await fetch('/api/admin/' + kind, {
       method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'محتوا-نوع اثر': 'application/json' },
       body: JSON.stringify({ id }),
     });
 
@@ -284,7 +284,7 @@ export default function Admin() {
     if (!r.ok) {
       setMsg(j.error);
     } else {
-      setMsg('Deleted.');
+      setMsg('حذفd.');
       await load();
     }
   }
@@ -319,7 +319,7 @@ export default function Admin() {
               try {
                 const url = await upload(f);
                 onChange(url);
-                setMsg('Image uploaded.');
+                setMsg('تصویر بارگذاری شد.');
               } catch (err) {
                 setMsg((err as Error).message);
               }
@@ -342,7 +342,7 @@ export default function Admin() {
                 onClick={() => {
                   onChange('');
                   setMsg(
-                    'Image removed. Save changes to keep this update.'
+                    'تصویر حذف شد. برای ثبت تغییرات ذخیره را بزنید.'
                   );
                 }}
               >
@@ -361,14 +361,14 @@ export default function Admin() {
         <div>
           <div className="eyebrow">Private control room</div>
           <div className="display text-2xl tracking-widest">
-            RED HOOD / ADMIN
+            رد هود / مدیریت
           </div>
         </div>
 
         <div className="flex gap-3">
-          <a href="/" className="btn btn-dark">View site</a>
+          <a href="/" className="btn btn-dark">مشاهده سایت</a>
           <button onClick={signOut} className="btn btn-dark">
-            Sign out
+            خروج از حساب
           </button>
         </div>
       </header>
@@ -376,10 +376,10 @@ export default function Admin() {
       <div className="max-w-[1500px] mx-auto px-5 py-8 grid lg:grid-cols-[220px_1fr] gap-8">
         <aside className="flex lg:flex-col gap-2 overflow-x-auto">
           {[
-            ['releases', 'Music releases'],
-            ['pages', 'Dynamic pages'],
-            ['settings', 'Site identity'],
-            ['background', 'Background'],
+            ['releases', 'آثار موسیقی'],
+            ['pages', 'صفحات سایت'],
+            ['settings', 'هویت سایت'],
+            ['background', 'پس‌زمینه'],
           ].map(([k, v]) => (
             <button
               key={k}
@@ -405,16 +405,16 @@ export default function Admin() {
           {tab === 'releases' && (
             <div className="grid xl:grid-cols-[1fr_1fr] gap-6">
               <div className="admin-card">
-                <div className="eyebrow mb-2">Catalog manager</div>
+                <div className="eyebrow mb-2">مدیریت آثار</div>
 
                 <h1 className="display text-4xl mb-6">
-                  {editRelease ? 'EDIT RELEASE' : 'ADD RELEASE'}
+                  {editRelease ? 'ویرایش اثر' : 'افزودن اثر'}
                 </h1>
 
                 <form onSubmit={saveRelease} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="text-xs text-zinc-400">
-                      Title
+                      عنوان
                       <input
                         className="input mt-2"
                         value={release.title}
@@ -427,7 +427,7 @@ export default function Admin() {
                     </label>
 
                     <label className="text-xs text-zinc-400">
-                      URL slug
+                      شناسه نشانی
                       <input
                         className="input mt-2"
                         value={release.slug}
@@ -443,7 +443,7 @@ export default function Admin() {
 
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="text-xs text-zinc-400">
-                      Type
+                      نوع اثر
                       <select
                         className="input mt-2"
                         value={release.release_type}
@@ -452,14 +452,14 @@ export default function Admin() {
                           release_type: e.target.value,
                         })}
                       >
-                        <option value="single">Single</option>
-                        <option value="ep">EP</option>
-                        <option value="album">Album</option>
+                        <option value="single">تک‌آهنگ</option>
+                        <option value="ep">مینی‌آلبوم</option>
+                        <option value="album">آلبوم</option>
                       </select>
                     </label>
 
                     <label className="text-xs text-zinc-400">
-                      Status
+                      وضعیت
                       <select
                         className="input mt-2"
                         value={release.status}
@@ -468,15 +468,15 @@ export default function Admin() {
                           status: e.target.value,
                         })}
                       >
-                        <option value="upcoming">Upcoming</option>
-                        <option value="released">Released</option>
+                        <option value="upcoming">در انتظار انتشار</option>
+                        <option value="released">منتشرشده</option>
                       </select>
                     </label>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="text-xs text-zinc-400">
-                      Release date & time
+                      تاریخ و ساعت انتشار
                       <input
                         className="input mt-2"
                         type="datetime-local"
@@ -490,7 +490,7 @@ export default function Admin() {
                     </label>
 
                     <label className="text-xs text-zinc-400">
-                      Timezone (IANA)
+                      منطقه زمانی
                       <input
                         className="input mt-2"
                         value={release.timezone}
@@ -504,7 +504,7 @@ export default function Admin() {
                   </div>
 
                   <label className="text-xs text-zinc-400 block">
-                    Description
+                    توضیحات
                     <textarea
                       className="input mt-2 min-h-24"
                       value={release.description}
@@ -516,7 +516,7 @@ export default function Admin() {
                   </label>
 
                   {fileField(
-                    'Cover artwork',
+                    'تصویر جلد اثر',
                     'cover_url',
                     release.cover_url,
                     v => setRelease({ ...release, cover_url: v })
@@ -539,7 +539,7 @@ export default function Admin() {
                   </div>
 
                   <label className="text-xs text-zinc-400 block">
-                    Coming soon label
+                    متن پیش از انتشار
                     <input
                       className="input mt-2"
                       value={release.coming_soon_label}
@@ -560,12 +560,12 @@ export default function Admin() {
                       })}
                     />
                     <span className="text-xs text-zinc-400">
-                      Enable countdown
+                      فعال‌سازی شمارش معکوس
                     </span>
                   </div>
 
                   <label className="text-xs text-zinc-400 block">
-                    Sort order
+                    ترتیب نمایش
                     <input
                       className="input mt-2"
                       type="number"
@@ -579,7 +579,7 @@ export default function Admin() {
 
                   <div className="flex gap-2">
                     <button disabled={busy} className="btn">
-                      {busy ? 'Saving...' : 'Save release'}
+                      {busy ? 'در حال ذخیره...' : 'ذخیره اثر'}
                     </button>
 
                     {editRelease && (
@@ -588,10 +588,10 @@ export default function Admin() {
                         className="btn btn-dark"
                         onClick={() => {
                           setRelease(blankRelease);
-                          setEditRelease(null);
+                          setویرایشRelease(null);
                         }}
                       >
-                        Cancel
+                        لغو
                       </button>
                     )}
                   </div>
@@ -599,7 +599,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-3">
-                <div className="eyebrow">Published / scheduled</div>
+                <div className="eyebrow">منتشرشده / زمان‌بندی‌شده</div>
 
                 {releases.map(x => (
                   <div
@@ -634,17 +634,17 @@ export default function Admin() {
                           ),
                           timezone: x.release_timezone || 'Asia/Tehran',
                         });
-                        setEditRelease(x.id);
+                        setویرایشRelease(x.id);
                       }}
                     >
-                      Edit
+                      ویرایش
                     </button>
 
                     <button
                       className="text-xs text-red-400"
                       onClick={() => remove('releases', x.id)}
                     >
-                      Delete
+                      حذف
                     </button>
                   </div>
                 ))}
@@ -655,15 +655,15 @@ export default function Admin() {
           {tab === 'pages' && (
             <div className="grid xl:grid-cols-2 gap-6">
               <div className="admin-card">
-                <div className="eyebrow mb-2">Page builder</div>
+                <div className="eyebrow mb-2">مدیریت صفحات</div>
 
                 <h2 className="display text-4xl mb-6">
-                  {editPage ? 'EDIT PAGE' : 'CREATE PAGE'}
+                  {editPage ? 'ویرایش صفحه' : 'ساخت صفحه'}
                 </h2>
 
                 <form onSubmit={savePage} className="space-y-4">
                   <label className="text-xs text-zinc-400 block">
-                    Page title
+                    عنوان صفحه
                     <input
                       className="input mt-2"
                       value={page.title}
@@ -676,7 +676,7 @@ export default function Admin() {
                   </label>
 
                   <label className="text-xs text-zinc-400 block">
-                    URL slug
+                    شناسه نشانی
                     <input
                       className="input mt-2"
                       value={page.slug}
@@ -690,7 +690,7 @@ export default function Admin() {
                   </label>
 
                   <label className="text-xs text-zinc-400 block">
-                    Layout
+                    چیدمان
                     <select
                       className="input mt-2"
                       value={page.layout || 'standard'}
@@ -699,15 +699,15 @@ export default function Admin() {
                         layout: e.target.value,
                       })}
                     >
-                      <option value="standard">Standard / narrow reading</option>
-                      <option value="wide">Wide / editorial</option>
-                      <option value="split">Split layout</option>
-                      <option value="immersive">Immersive / full-bleed</option>
+                      <option value="standard">استاندارد / متن‌محور</option>
+                      <option value="wide">عریض / تحریریه‌ای</option>
+                      <option value="split">دو بخشی</option>
+                      <option value="immersive">تمام‌صفحه</option>
                     </select>
                   </label>
 
                   <label className="text-xs text-zinc-400 block">
-                    Content
+                    محتوا
                     <textarea
                       className="input mt-2 min-h-56"
                       value={page.content}
@@ -719,7 +719,7 @@ export default function Admin() {
                   </label>
 
                   {fileField(
-                    'Hero image',
+                    'تصویر اصلی',
                     'hero_image',
                     page.hero_image,
                     v => setPage({ ...page, hero_image: v })
@@ -734,11 +734,11 @@ export default function Admin() {
                         published: e.target.checked,
                       })}
                     />
-                    Published (adds to navigation)
+                    انتشار (افزودن به فهرست)
                   </label>
 
                   <label className="text-xs text-zinc-400 block">
-                    Navigation order
+                    ترتیب نمایش در فهرست
                     <input
                       className="input mt-2"
                       type="number"
@@ -751,7 +751,7 @@ export default function Admin() {
                   </label>
 
                   <div className="flex gap-2">
-                    <button className="btn">Save page</button>
+                    <button className="btn">ذخیره صفحه</button>
 
                     {editPage && (
                       <button
@@ -759,10 +759,10 @@ export default function Admin() {
                         className="btn btn-dark"
                         onClick={() => {
                           setPage(blankPage);
-                          setEditPage(null);
+                          setویرایشPage(null);
                         }}
                       >
-                        Cancel
+                        لغو
                       </button>
                     )}
                   </div>
@@ -770,7 +770,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-3">
-                <div className="eyebrow">Your pages</div>
+                <div className="eyebrow">صفحات شما</div>
 
                 {pages.map(x => (
                   <div
@@ -780,7 +780,7 @@ export default function Admin() {
                     <div className="flex-1">
                       <div>{x.title}</div>
                       <div className="text-[10px] text-zinc-500">
-                        /{x.slug} · {x.is_published ? 'Published' : 'Draft'}
+                        /{x.slug} · {x.is_published ? 'Published' : 'پیش‌نویس'}
                       </div>
                     </div>
 
@@ -792,17 +792,17 @@ export default function Admin() {
                           hero_image: x.hero_image_url || '',
                           published: !!x.is_published,
                         });
-                        setEditPage(x.id);
+                        setویرایشPage(x.id);
                       }}
                     >
-                      Edit
+                      ویرایش
                     </button>
 
                     <button
                       className="text-xs text-red-400"
                       onClick={() => remove('pages', x.id)}
                     >
-                      Delete
+                      حذف
                     </button>
                   </div>
                 ))}
@@ -816,13 +816,13 @@ export default function Admin() {
               className="admin-card max-w-3xl space-y-5"
             >
               <div className="eyebrow">
-                Artist profile & global links
+                پروفایل هنرمند و پیوندها
               </div>
 
-              <h2 className="display text-4xl">SITE IDENTITY</h2>
+              <h2 className="display text-4xl">هویت سایت</h2>
 
               <label className="text-xs text-zinc-400 block">
-                Artist name
+                نام هنرمند
                 <input
                   className="input mt-2"
                   value={settings.site_name || 'RED HOOD'}
@@ -834,7 +834,7 @@ export default function Admin() {
               </label>
 
               <label className="text-xs text-zinc-400 block">
-                Biography
+                زندگی‌نامه
                 <textarea
                   className="input mt-2 min-h-28"
                   value={settings.bio || ''}
@@ -846,7 +846,7 @@ export default function Admin() {
               </label>
 
               {fileField(
-                'Artist profile image',
+                'تصویر پروفایل هنرمند',
                 'profile_image',
                 settings.profile_image || '',
                 v => setSettings({
@@ -857,7 +857,7 @@ export default function Admin() {
               )}
 
               {fileField(
-                'Website logo',
+                'نشان سایت',
                 'logo_url',
                 settings.logo_url || '',
                 v => setSettings({
@@ -883,7 +883,7 @@ export default function Admin() {
               </div>
 
               <label className="text-xs text-zinc-400 block">
-                Featured release
+                اثر منتخب
                 <select
                   className="input mt-2"
                   value={settings.featured_release_id || ''}
@@ -892,7 +892,7 @@ export default function Admin() {
                     featured_release_id: e.target.value || null,
                   })}
                 >
-                  <option value="">Auto / latest release</option>
+                  <option value="">خودکار / جدیدترین اثر</option>
                   {releases.map(x => (
                     <option key={x.id} value={x.id}>
                       {x.title}
@@ -902,36 +902,36 @@ export default function Admin() {
               </label>
 
               <button className="btn" disabled={busy}>
-                {busy ? 'Saving...' : 'Save site settings'}
+                {busy ? 'در حال ذخیره...' : 'ذخیره تنظیمات سایت'}
               </button>
             </form>
           )}
 
           {tab === 'background' && (
             <form
-              onSubmit={saveBackground}
+              onSubmit={saveپس‌زمینه}
               className="admin-card max-w-3xl space-y-5"
             >
-              <div className="eyebrow">Visual management</div>
-              <h2 className="display text-4xl">BACKGROUND MANAGER</h2>
+              <div className="eyebrow">مدیریت ظاهر</div>
+              <h2 className="display text-4xl">مدیریت پس‌زمینه</h2>
               <p className="text-sm leading-6 text-zinc-400">
-                Upload an image to preview and save it as a draft for a future website update. The live website will remain unchanged.
+                تصویر را بارگذاری کنید تا پیش‌نمایش آن را ببینید و برای به‌روزرسانی آینده به‌صورت پیش‌نویس ذخیره کنید. ظاهر سایت فعلاً تغییر نمی‌کند.
               </p>
 
               {fileField(
-                'Background image',
+                'پس‌زمینه image',
                 'background_image_url',
                 backgroundImage,
-                setBackgroundImage,
+                setپس‌زمینهImage,
                 true
               )}
 
               <div className="border border-zinc-800 p-4 text-xs leading-6 text-zinc-500">
-                DRAFT ONLY. This image is stored for future use. Saving or removing it will not change the public website background.
+                فقط پیش‌نویس. این تصویر برای استفاده در آینده ذخیره می‌شود و ذخیره یا حذف آن پس‌زمینه سایت عمومی را تغییر نمی‌دهد.
               </div>
 
               <button className="btn" disabled={busy}>
-                {busy ? 'Saving...' : 'Save background draft'}
+                {busy ? 'در حال ذخیره...' : 'ذخیره پیش‌نویس پس‌زمینه'}
               </button>
             </form>
           )}
