@@ -211,3 +211,13 @@ body{direction:rtl;text-align:right;font-family:Tahoma,"Vazirmatn",Arial,sans-se
  .footer-links,.footer-socials{line-height:2;gap:10px 16px}
  .back-top{text-align:left}
 }
+
+/* RTL form controls and admin layout */
+.admin-shell,.admin-shell input,.admin-shell textarea,.admin-shell select{direction:rtl;text-align:right}
+.admin-shell button,.admin-shell a{letter-spacing:0}
+.admin-shell .uppercase{letter-spacing:0}
+.admin-shell input[type="datetime-local"],.admin-shell input[type="number"],.admin-shell input[type="url"]{direction:ltr;text-align:left}
+.admin-shell .flex.items-center.justify-between{gap:16px;flex-wrap:wrap}
+.admin-shell .admin-card{min-width:0;overflow-wrap:anywhere}
+.admin-shell h1,.admin-shell h2{line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:640px){.admin-shell header{align-items:flex-start;flex-wrap:wrap}.admin-shell .grid{min-width:0}.admin-shell .admin-card{padding:16px}.admin-shell .flex.items-center.gap-4{flex-wrap:wrap}}
