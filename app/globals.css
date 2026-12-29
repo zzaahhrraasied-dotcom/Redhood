@@ -276,3 +276,37 @@ body, main, header, footer, section, article, nav, .site-header__inner,
 }
 
 @media(max-width:600px){.hero-manifesto{left:18px;top:43%;font-size:clamp(76px,20vw,132px);opacity:.96}.hero-art-placeholder span{font-size:clamp(32px,8vw,54px)}.intro-wordmark{font-size:clamp(42px,11vw,82px)}}
+
+
+/* Original RED HOOD wordmark hero composition */
+.hero-section{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;min-height:100svh;padding-top:clamp(104px,13vh,150px)}
+.hero-meta{width:100%;position:relative;z-index:3}
+.hero-logo-wrap{position:relative;z-index:1;width:min(82vw,1028px);margin:clamp(34px,6vh,76px) auto 0;display:flex;justify-content:center;align-items:center}
+.hero-logo{display:block;width:100%;height:auto;max-height:40svh;object-fit:contain}
+.hero-content{width:100%;max-width:1180px;margin:0 auto;padding:clamp(24px,4vh,52px) 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-content .eyebrow{margin-bottom:18px}
+.hero-title{width:100%;max-width:none;text-align:center;font-size:clamp(42px,8vw,112px);line-height:1.2;letter-spacing:-.055em}
+.hero-line{width:100%;overflow:visible}
+.hero-line>span{white-space:normal;display:block}
+.hero-manifesto{position:relative;left:auto;top:auto;margin:clamp(28px,5vh,58px) auto 0;display:flex;flex-direction:column;align-items:flex-start;transform:rotate(-12deg);transform-origin:center;font-size:clamp(76px,15vw,210px);line-height:.7;letter-spacing:-.105em;z-index:2}
+.hero-manifesto span{direction:ltr}
+.hero-manifesto span:last-child{margin-left:.22em}
+.hero-bottomline{width:100%;justify-content:center;margin-top:clamp(42px,7vh,82px);padding-bottom:8px}
+.intro-wordmark{width:min(78vw,760px);height:auto;display:flex;align-items:center;justify-content:center;overflow:visible}
+.intro-wordmark img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:900px){
+ .hero-logo-wrap{width:88vw;margin-top:clamp(44px,8vh,78px)}
+ .hero-logo{max-height:34svh}
+ .hero-content{padding-top:32px}
+ .hero-manifesto{font-size:clamp(78px,17vw,160px);margin-top:30px}
+}
+@media(max-width:600px){
+ .hero-section{min-height:92svh;padding-top:100px;padding-bottom:30px}
+ .hero-logo-wrap{width:92vw;margin-top:clamp(50px,9vh,76px)}
+ .hero-logo{max-height:28svh}
+ .hero-content{padding-top:26px}
+ .hero-title{font-size:clamp(39px,10.5vw,62px);line-height:1.25}
+ .hero-manifesto{font-size:clamp(76px,19vw,112px);margin-top:28px}
+ .hero-bottomline{margin-top:42px}
+ .intro-wordmark{width:86vw}
+}
