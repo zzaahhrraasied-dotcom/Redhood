@@ -70,7 +70,7 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
     if (reduced) return;
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: false });
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', () => ScrollTrigger.update());
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
