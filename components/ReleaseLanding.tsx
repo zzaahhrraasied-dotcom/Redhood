@@ -67,7 +67,7 @@ export default function ReleaseLanding({item,settings}:{item:Release;settings:Se
           {settings.profile_image ? (
             <img
               src={settings.profile_image}
-              alt={settings.site_name||'Artist'}
+              alt={settings.site_name||'هنرمند'}
               className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border border-zinc-700"
             />
           ) : (
@@ -87,7 +87,7 @@ export default function ReleaseLanding({item,settings}:{item:Release;settings:Se
             </nav>
           )}
           <div className="mt-7 border border-zinc-700 px-4 py-2 text-[10px] tracking-[.28em]">
-            {isReleased?'OUT NOW':'UPCOMING'}
+            {isReleased?'منتشر شده':'به‌زودی'}
           </div>
           <h1 className="display uppercase text-5xl sm:text-7xl mt-7 tracking-wide">{item.title}</h1>
           <p className="text-[10px] text-zinc-500 tracking-[.22em] uppercase mt-4">
@@ -112,17 +112,17 @@ export default function ReleaseLanding({item,settings}:{item:Release;settings:Se
             <Countdown
               date={item.release_date}
               enabled={item.countdown_enabled}
-              label={item.coming_soon_label||'COMING SOON'}
+              label={item.coming_soon_label||'به‌زودی منتشر می‌شود'}
             />
           </div>
         )}
 
         {isReleased&&releaseLinks.length>0&&(
           <section className="mt-10 text-center">
-            <p className="eyebrow mb-5">Listen now</p>
+            <p className="eyebrow mb-5">اکنون گوش کنید</p>
             <div className="flex flex-wrap justify-center items-center gap-5 sm:gap-6">
               {releaseLinks.map(link=>(
-                <a key={link.label} aria-label={'Listen on '+link.label} title={link.label} href={link.url} target="_blank" rel="noreferrer"
+                <a key={link.label} aria-label={'گوش دادن در '+link.label} title={link.label} href={link.url} target="_blank" rel="noreferrer"
                   className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-zinc-700 bg-zinc-950/70 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-400 hover:bg-zinc-900 transition">
                   <PlatformIcon label={link.label}/>
                 </a>
@@ -134,7 +134,7 @@ export default function ReleaseLanding({item,settings}:{item:Release;settings:Se
 
         <div className="mt-16 text-center">
           <a href="/music" className="text-[10px] tracking-[.2em] text-zinc-500 hover:text-white transition">
-            BACK TO DISCOGRAPHY
+            بازگشت به آثار موسیقی
           </a>
         </div>
       </div>
