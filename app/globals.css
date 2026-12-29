@@ -113,3 +113,19 @@ img{display:block;max-width:100%}
 .mobile-nav__panel>a span{font:9px Arial,sans-serif;letter-spacing:.1em;color:var(--red)}
 .mobile-nav__panel .mobile-nav__contact{margin-top:20px;padding:16px;border:1px solid var(--black);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
 @media(max-width:900px){.mobile-nav{display:block}}
+
+/* Shared legacy route and admin primitives retained during the public redesign. */
+.display{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.055em}
+.section{padding:clamp(72px,10vw,130px) var(--gutter)}
+.muted{color:rgba(13,12,12,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;background:var(--red);color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;border:1px solid var(--red)}
+.btn:hover{background:var(--black);border-color:var(--black);color:var(--paper)}
+.btn-dark{background:transparent;color:var(--black);border:1px solid var(--black)}
+.btn-dark:hover{background:var(--black);color:var(--paper)}
+.input{width:100%;background:#fffdf8;border:1px solid rgba(13,12,12,.28);padding:12px;color:var(--black);outline:none}
+.input:focus{border-color:var(--red)}
+.admin-shell{min-height:100vh;background:var(--black);color:var(--paper)}
+.admin-card{background:#171515;border:1px solid rgba(245,241,232,.2);padding:22px}
+.music-card{background:var(--paper);color:var(--black);border:1px solid var(--line);padding:12px;transition:transform .35s,border-color .35s}
+.music-card:hover{transform:translateY(-5px);border-color:var(--red)}
+.outline{border:1px solid var(--black);transition:.25s}.outline:hover{border-color:var(--red)}
