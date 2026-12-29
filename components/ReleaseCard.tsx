@@ -13,7 +13,7 @@ export default function ReleaseCard({item,detailLink=true}:{item:Release;detailL
     <MaskReveal className="music-card-image">
       {item.cover_url?(detailLink?<Link href={href} aria-label={'Open '+item.title}><img src={item.cover_url} alt={item.title+' cover'}/></Link>:<img src={item.cover_url} alt={item.title+' cover'}/>):<div className="h-full w-full flex items-center justify-center wordmark text-5xl">RH</div>}
       <span className="status-tag">{upcoming?'UPCOMING':item.release_type}</span>
-    </div>
+    </MaskReveal>
     <div className="music-card-meta">
       <div className="flex items-start justify-between gap-3">
         {detailLink?<Link href={href} className="music-card-title hover:text-[#e32636]">{item.title}</Link>:<h3 className="music-card-title">{item.title}</h3>}
