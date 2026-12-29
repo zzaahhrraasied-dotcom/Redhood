@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { usePathname } from 'next/navigation';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 type Release = {
   id: string; slug: string; title: string; cover_url?: string | null;
@@ -59,7 +64,26 @@ function RevealText({ children }: { children: string }) {
 
 export default function EditorialHome({ settings, releases, pages }: { settings: Settings; releases: Release[]; pages: PageLink[] }) {
   const reduced = !!useReducedMotion();
-  const [socials, setSocials] = useState(false);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const pathname = usePathname();
+  useEffect(() => {
+    if (reduced) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.section-kicker, .about-copy, .focus-row, .closing-section h2').forEach((element) => {
+        gsap.fromTo(element, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 88%', once: true } });
+      });
+      gsap.utils.toArray<HTMLElement>('.project-card').forEach((element, index) => {
+        gsap.fromTo(element, { y: 55, opacity: .7 }, { y: 0, opacity: 1, duration: .8, delay: index * .04, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 90%', once: true } });
+      });
+    }, rootRef);
+    return () => { ctx.revert(); gsap.ticker.remove(raf); lenis.destroy(); };
+  }, [reduced, pathname]);
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, .22], [0, reduced ? 0 : 90]);
   const published = useMemo(() => releases.filter(item => item.status === 'released').sort((a,b) => new Date(b.release_date || 0).getTime() - new Date(a.release_date || 0).getTime()), [releases]);
@@ -75,7 +99,7 @@ export default function EditorialHome({ settings, releases, pages }: { settings:
   return (
     <>
       <IntroSequence reduced={reduced} />
-      <main>
+      <main ref={rootRef}>
         <section className="hero-section" id="top">
           <div className="hero-meta"><span>Independent artist / 021</span><span>Tehran · Worldwide</span></div>
           <motion.div className="hero-art" style={{ y: heroY }}>
