@@ -4,6 +4,7 @@ import ReleaseCard from '@/components/ReleaseCard';
 import Countdown from '@/components/Countdown';
 import {getReleases,getSettings,getPages} from '@/lib/data';
 import {Instagram,Youtube,Music2,Cloud,ArrowUpRight} from 'lucide-react';
+import {Reveal,Stagger,StaggerItem,TextReveal,MaskReveal} from '@/components/MotionPrimitives';
 
 export const revalidate=0;
 
@@ -38,13 +39,13 @@ export default async function Home(){
             <span>South Tehran · Est. RED HOOD</span>
           </div>
           {settings.profile_image ? (
-            <div className="hero-art">
+            <MaskReveal className="hero-art">
               <img src={settings.profile_image} alt="RED HOOD artist portrait"/>
             </div>
           ) : null}
           <div className="relative z-10 reveal-up">
             <p className="eyebrow mb-7">A voice from the south side</p>
-            <h1 className="display hero-title">RED<span className="line-two">HOOD.</span></h1>
+            <h1 className="display hero-title"><TextReveal>RED</TextReveal><span className="line-two"><TextReveal>HOOD.</TextReveal></span></h1>
           </div>
           <div className="hero-bottom">
             <p className="hero-copy">{settings.bio||'Independent artist. South Tehran DNA.'}</p>
@@ -93,7 +94,7 @@ export default async function Home(){
               <div><p className="eyebrow mb-4">On the horizon</p><h2 className="display">UPCOMING<span className="ruby">.</span></h2></div>
               <Link href="/music" className="nav-link">All releases ↗</Link>
             </div>
-            <div className="release-grid">{upcoming.map((item:any)=><ReleaseCard key={item.id} item={item}/>)}</div>
+            <Stagger className="release-grid">{upcoming.map((item:any)=><StaggerItem key={item.id}><ReleaseCard item={item}/></StaggerItem>)}</Stagger>
           </section>
         ) : null}
 
@@ -139,7 +140,7 @@ export default async function Home(){
             <span className="eyebrow">{String(released.length).padStart(2,'0')} releases</span>
           </div>
           {released.length ? (
-            <div className="release-grid">{released.map((item:any)=><ReleaseCard key={item.id} item={item}/>)}</div>
+            <Stagger className="release-grid">{released.map((item:any)=><StaggerItem key={item.id}><ReleaseCard item={item}/></StaggerItem>)}</Stagger>
           ) : (
             <p className="text-sm text-[#706c67]">No releases published yet.</p>
           )}
