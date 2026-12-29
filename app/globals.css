@@ -221,3 +221,53 @@ body{direction:rtl;text-align:right;font-family:Tahoma,"Vazirmatn",Arial,sans-se
 .admin-shell .admin-card{min-width:0;overflow-wrap:anywhere}
 .admin-shell h1,.admin-shell h2{line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:640px){.admin-shell header{align-items:flex-start;flex-wrap:wrap}.admin-shell .grid{min-width:0}.admin-shell .admin-card{padding:16px}.admin-shell .flex.items-center.gap-4{flex-wrap:wrap}}
+
+
+/* Final mobile containment pass: prevent headings and copy from escaping the viewport. */
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body, main, header, footer, section, article, nav, .site-header__inner,
+.hero-content, .about-main, .project-card, .project-caption, .focus-row,
+.closing-actions, .footer-bottom, .footer-links, .footer-socials {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .hero-title, .hero-line, .hero-line > span,
+  .statement, .work-heading h2, .focus-heading h2,
+  .closing-section h2, .project-caption h3,
+  .hero-bottomline, .about-copy, .focus-row p,
+  .footer-links a, .footer-socials a {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+  }
+  .hero-line { overflow: visible; }
+  .hero-line > span { display: block; }
+  .hero-title { font-size: clamp(34px, 9.2vw, 56px); line-height: 1.22; }
+  .hero-word-window { max-width: 100%; width: auto; overflow: hidden; }
+  .hero-word { white-space: nowrap; }
+  .hero-bottomline { flex-wrap: wrap; align-items: flex-start; }
+  .hero-bottomline p { max-width: 100%; }
+  .about-main, .about-copy { width: 100%; }
+  .statement { font-size: clamp(32px, 8.7vw, 52px); }
+  .work-heading h2, .focus-heading h2 { font-size: clamp(36px, 9.5vw, 58px); }
+  .project-caption { align-items: flex-start; gap: 10px; }
+  .project-caption > div { min-width: 0; max-width: 100%; }
+  .project-caption h3 { font-size: clamp(22px, 6vw, 30px); }
+  .focus-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .focus-row h3, .focus-row p, .focus-tags { grid-column: 2; }
+  .focus-row p, .focus-tags { max-width: 100%; }
+  .focus-plus { display: none; }
+  .closing-section h2 { font-size: clamp(50px, 13vw, 82px); }
+  .closing-actions { gap: 8px; }
+  .button-light, .button-outline { max-width: 100%; white-space: normal; text-align: center; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-links, .footer-socials { width: 100%; max-width: 100%; }
+  .footer-links a, .footer-socials a { overflow-wrap: anywhere; }
+  .site-header__inner { gap: 12px; }
+  .mobile-nav__panel { max-height: calc(100svh - 70px); overflow-y: auto; }
+  .section .display, main .display { max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
+  main h1 { font-size: clamp(32px, 9vw, 54px); }
+}
